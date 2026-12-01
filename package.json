@@ -1,0 +1,14 @@
+{
+  "name": "janawaaz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JanAwaaz — Voice-First Civic Complaint Filing for India",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "dev:server": "node --watch server/src/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "test": "node --test server/tests/*.test.js"
+  }
+}

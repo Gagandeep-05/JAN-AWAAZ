@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+public/
+server/data/complaints.json
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
