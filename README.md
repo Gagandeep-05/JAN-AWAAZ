@@ -2,6 +2,10 @@
 
 > **"Bolo, Form Khud Bharega"** — Replace 10-field English municipal complaint forms with a single natural voice conversation in Hindi, Hinglish, Marathi, Tamil, or English.
 
+## Demo Video
+
+Watch the JanAwaaz walkthrough and live demo: https://youtu.be/oYZqaf0r9tk
+
 JanAwaaz is a **zero-key, committee-ready civic grievance MVP** built for Indian citizens and municipal governance teams. Citizens tap one microphone button, speak naturally in their regional language, capture optional GPS + photo proof, hear an automated readback, and confirm verbally or with one tap to file and route their ticket to **CPGRAMS** or the mapped **State/ULB Portal**.
 
 ---
