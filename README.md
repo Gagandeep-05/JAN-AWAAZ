@@ -1,72 +1,45 @@
-# JanAwaaz — Voice-First Civic Complaint Filing & Governance MVP
+# JanAwaaz
 
-> **"Bolo, Form Khud Bharega"** — Replace 10-field English municipal complaint forms with a single natural voice conversation in Hindi, Hinglish, Marathi, Tamil, or English.
+A voice-first civic grievance prototype. It turns a spoken complaint into a structured ticket that the user can review, submit to the demo app, and track by ID.
 
-## Demo Video
+[Watch the demo walkthrough](https://youtu.be/oYZqaf0r9tk)
 
-Watch the JanAwaaz walkthrough and live demo: https://youtu.be/oYZqaf0r9tk
+## What it does
 
-JanAwaaz is a **zero-key, committee-ready civic grievance MVP** built for Indian citizens and municipal governance teams. Citizens tap one microphone button, speak naturally in their regional language, capture optional GPS + photo proof, hear an automated readback, and confirm verbally or with one tap to file and route their ticket to **CPGRAMS** or the mapped **State/ULB Portal**.
+- Accepts voice or typed input in Hindi, Hinglish, English, Marathi, and Tamil.
+- Extracts complaint details and suggests the relevant authority. The user can correct details before submitting.
+- Stores demo tickets, shows their status history, and provides links to relevant official portals.
+- Includes a sandbox officer workflow for assigning and updating tickets.
 
----
+**Scope:** This is a prototype, not an official government filing integration. A ticket in the app is not confirmation that a government agency received it. Use test data when trying the demo.
 
-## Key Pitch-Ready Capabilities
+## How it fits together
 
-- **4 Regional Languages + Hinglish**: Native voice input, TTS readback, UI labels, and local NLP parsing for **Hindi (`hi-IN`)**, **English (`en-IN`)**, **Marathi (`mr-IN`)**, and **Tamil (`ta-IN`)**.
-- **Zero-Key Local Boot**: Runs end-to-end with **no `.env` file and no external API keys** using a deterministic Indian civic NLP engine (`server/src/parser/civicParser.js`). Optionally upgrades with `GEMINI_API_KEY`.
-- **Landing Page & Multi-View App**:
-  - **Home**: Hero pitch overview, live civic metrics, 3-step architecture explainer, and 1-click multilingual demo scenarios.
-  - **File by Voice**: Voice intake studio, 6 Quick Voice Demo chips (no mic needed), Auto-GPS + City/State selector, duplicate detection alert, and optional compressed photo upload.
-  - **Track Status**: Dedicated Tracking ID lookup (`JAW-2026-XXXX`), **My Complaints** (when OTP-verified), 4-stage progress timeline (`Filed` → `Assigned` → `In Progress` → `Resolved`), downloadable grievance packet (`.txt`), and **Escalate to Senior Officer**.
-  - **Civic Board**: Searchable, department/status-filterable public board with **"Support"** upvoting.
-  - **Officer Portal**: 1-click sandbox login (`Ward Junior Engineer` / `Municipal Commissioner`) to assign engineers, add field remarks, and transition ticket statuses live.
-- **Smart CPGRAMS & State Authority Router**: Maps Central infrastructure issues (`National Highway`, `Railways`, `Post`, etc.) to **CPGRAMS (DARPG)** and urban civic issues to the respective State/ULB portal (**Delhi PGMS**, **Haryana CM Window / MCG**, **Maharashtra Aaple Sarkar / PMC / BMC**, **TN CM Helpline / GCC**, **BBMP Sahaaya**, **UP Jansunwai**, **Rajasthan Sampark**, **GHMC**) with target SLA hours and escalation hierarchy.
-- **Guest Accessibility + Optional Mobile OTP**: Zero-barrier guest filing plus optional 10-digit Mobile OTP verification for personal ticket history.
+`React client → Express API → parser and authority router → local JSON store`
 
----
+The standard flow works without an external API key. Voice input depends on browser support; typed input is available as a fallback.
 
-## Quick Start
+## Run locally
 
-### Option 1: Single-Command Docker
-
-```bash
+```sh
 docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Or run from the repository root with Node.js:
 
-### Option 2: Local Node.js (v20+ / v22)
-
-```bash
+```sh
 npm run install:all
 npm run build
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Run `npm test` for the parser tests.
 
----
+## API at a glance
 
-## API Reference
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | Server health, engine status, and supported languages |
-| `GET` | `/api/authorities` | Supported city/state jurisdiction presets |
-| `POST` | `/api/parse` | Parse transcript into structured ticket, authority route, and duplicate matches |
-| `GET` | `/api/complaints` | List complaints (`?department=&status=&search=&phone=&state=`) + KPI stats |
-| `GET` | `/api/complaints/:id` | Fetch single complaint with full timeline and authority routing |
-| `POST` | `/api/complaints` | Create and route a new complaint (`JAW-YYYY-XXXX`) |
-| `PATCH` | `/api/complaints/:id/upvote` | Increment citizen support count |
-| `PATCH` | `/api/complaints/:id/status` | Officer status update (`Filed`, `Assigned`, `In Progress`, `Resolved`) |
-| `POST` | `/api/complaints/:id/escalate` | Escalate an unresolved ticket to the senior officer |
-
----
-
-## Tests
-
-```bash
-npm test
-```
-
-Runs `node --test server/tests/*.test.js` covering Hinglish, Devanagari Hindi, English, Marathi, Tamil, missing-location follow-ups, CPGRAMS Central routing, and zero-key fallback.
+| Route | Purpose |
+| --- | --- |
+| `GET /api/health` | Check API status |
+| `POST /api/parse` | Turn a transcript into structured fields |
+| `POST /api/complaints` | Create a demo ticket |
+| `GET /api/complaints/:id` | Get a ticket and its timeline |
